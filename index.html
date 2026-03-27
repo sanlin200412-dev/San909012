@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .container { width: 100%; max-width: 400px; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        
+        .input-group { display: flex; margin-bottom: 20px; gap: 5px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
+        
+        .button-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        button { padding: 12px; border: none; border-radius: 8px; cursor: pointer; color: white; font-weight: bold; transition: 0.2s; }
+        
+        /* ခလုတ်အရောင်များ */
+        .btn-sister { background-color: #e91e63; }
+        .btn-father { background-color: #2196f3; }
+        .btn-gf { background-color: #ff4081; }
+        .btn-me { background-color: #4caf50; }
+        button:active { transform: scale(0.95); opacity: 0.8; }
+
+        .list-section { border-top: 1px solid #eee; padding-top: 10px; }
+        .category-title { font-weight: bold; margin-top: 15px; font-size: 14px; color: #666; text-transform: uppercase; }
+        ul { list-style: none; padding: 0; margin: 5px 0; }
+        li { background: #f9f9f9; padding: 8px 12px; margin-bottom: 5px; border-radius: 4px; border-left: 4px solid #ddd; display: flex; justify-content: space-between; }
+        .del-btn { color: #ff5252; cursor: pointer; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>ပစ္စည်းဝယ်ယူရန်စာရင်း</h2>
+    
+    <div class="input-group">
+        <input type="text" id="itemInput" placeholder="ပစ္စည်းအမည်ရိုက်ပါ...">
+    </div>
+
+    <div class="button-grid">
+        <button class="btn-sister" onclick="addItem('Sister')">Sister</button>
+        <button class="btn-father" onclick="addItem('Father')">Father</button>
+        <button class="btn-gf" onclick="addItem('Girlfriend')">Girlfriend</button>
+        <button class="btn-me" onclick="addItem('Me')">Me</button>
+    </div>
+
+    <div class="list-section" id="listContent">
+        </div>
+</div>
+
+<script>
+    const lists = { Sister: [], Father: [], Girlfriend: [], Me: [] };
+
+    function addItem(category) {
+        const input = document.getElementById('itemInput');
+        const itemName = input.value.trim();
+        
+        if (itemName === "") {
+            alert("ပစ္စည်းအမည် အရင်ရိုက်ထည့်ပါဦး");
+            return;
+        }
+
+        lists[category].push(itemName);
+        input.value = ""; // input box ကို ပြန်ရှင်းထုတ်တာ
+        renderList();
+    }
+
+    function removeItem(category, index) {
+        lists[category].splice(index, 1);
+        renderList();
+    }
+
+    function renderList() {
+        const listContent = document.getElementById('listContent');
+        listContent.innerHTML = "";
+
+        for (const category in lists) {
+            if (lists[category].length > 0) {
+                const div = document.createElement('div');
+                div.innerHTML = `<div class="category-title">${category}</div>`;
+                const ul = document.createElement('ul');
+                
+                lists[category].forEach((item, index) => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <span>${item}</span>
+                        <span class="del-btn" onclick="removeItem('${category}', ${index})">ဖျက်ရန်</span>
+                    `;
+                    ul.appendChild(li);
+                });
+                
+                div.appendChild(ul);
+                listContent.appendChild(div);
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
